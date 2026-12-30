@@ -39,4 +39,8 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Don't wrap examples in the executor: it enables the query cache in the test
+  # thread, which then misses changes made by the Capybara server thread.
+  config.active_support.executor_around_test_case = false
 end
